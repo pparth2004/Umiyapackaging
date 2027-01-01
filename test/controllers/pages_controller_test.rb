@@ -5,6 +5,8 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     get root_url
     assert_response :success
     assert_select "h1", /Engineered Packaging/
+    assert_select "title", "Industrial & Custom Packaging Manufacturer in Dholka, Gujarat | Shree Umiya Packaging"
+    refute_match "&amp;amp;", response.body
     assert_select "meta[name='description']"
     assert_select "meta[property='og:title']"
     assert_select ".product-card", count: 6

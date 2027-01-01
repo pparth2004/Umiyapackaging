@@ -1,9 +1,9 @@
 module ApplicationHelper
   def page_title(title = nil)
     base = SiteConfig::COMPANY_NAME
-    return "#{base} | #{SiteConfig::TAGLINE}" if title.blank?
+    return safe_join([ base, SiteConfig::TAGLINE ], " | ") if title.blank?
 
-    "#{title} | #{base}"
+    safe_join([ title, base ], " | ")
   end
 
   def meta_description(description = nil)

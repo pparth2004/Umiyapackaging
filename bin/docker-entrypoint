@@ -1,5 +1,11 @@
 #!/bin/bash -e
 
+# Ensure HOME and Bundler point to a writable directory when running as non-root
+if [ -z "${HOME}" ] || [ ! -w "${HOME}" ]; then
+  export HOME="/tmp"
+  export BUNDLE_USER_HOME="/tmp/.bundle"
+fi
+
 # If running the rails server then create or migrate existing database
 if [ "${@: -2:1}" == "./bin/rails" ] && [ "${@: -1:1}" == "server" ]; then
   ./bin/rails db:prepare
