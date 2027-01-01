@@ -13,15 +13,15 @@ module SiteConfig
   PHONE_PRIMARY = "+91 99981 64900"
   PHONE_PRIMARY_HREF = "tel:+919998164900"
 
-  PUBLIC_EMAIL = "info@shreeumiyapackaging.com"
-  BUSINESS_HOURS = "Mon – Sat: 9:30 AM – 6:30 PM IST (Placeholder — confirm hours)"
+  PUBLIC_EMAIL = "inquiryshreeumiyapackaging@gmail.com"
+  BUSINESS_HOURS = "Wed – Mon: 9:30 AM – 6:30 PM IST (Tuesday Closed)"
 
   def self.inquiry_to_email
     ENV.fetch("INQUIRY_TO_EMAIL", PUBLIC_EMAIL)
   end
 
   def self.mailer_from
-    ENV.fetch("MAILER_FROM", "no-reply@shreeumiyapackaging.com")
+    ENV["MAILER_FROM"].presence || ENV["SMTP_USERNAME"].presence || "no-reply@shreeumiyapackaging.com"
   end
 
   def self.site_url

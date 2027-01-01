@@ -1,8 +1,12 @@
 <% if flash.any? %>
   <div class="flash-stack container" role="status" aria-live="polite">
     <% flash.each do |type, message| %>
-      <% variant = type.to_s == "notice" ? "success" : "error" %>
-      <div class="flash flash--<%= variant %>">
+      <% is_notice = type.to_s == "notice" %>
+      <% variant = is_notice ? "success" : "error" %>
+      <div class="flash flash--<%= variant %>"
+           data-controller="flash"
+           data-flash-auto-dismiss-value="<%= is_notice %>"
+           data-flash-delay-value="5000">
         <span class="flash__icon" aria-hidden="true">
           <% if variant == "success" %>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
@@ -11,6 +15,12 @@
           <% end %>
         </span>
         <span class="flash__text"><%= message %></span>
+        <button type="button"
+                class="flash__close"
+                aria-label="Dismiss notification"
+                data-action="click->flash#dismiss">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
     <% end %>
   </div>

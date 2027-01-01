@@ -63,15 +63,17 @@ Rails.application.configure do
     protocol: ENV.fetch("APP_PROTOCOL", "https")
   }
 
-  # Configure outgoing SMTP server via environment variables (never hardcode credentials).
-  if ENV["SMTP_ADDRESS"].present?
+  # Configure outgoing email via SMTP (defaults to Gmail SMTP with an App Password).
+  # Never hardcode credentials; set environment variables on the host (e.g. Vercel).
+  if ENV["SMTP_USERNAME"].present? && ENV["SMTP_PASSWORD"].present?
     config.action_mailer.delivery_method = :smtp
+    config.action_mailer.raise_delivery_errors = true
     config.action_mailer.smtp_settings = {
-      address: ENV["SMTP_ADDRESS"],
+      address: ENV.fetch("SMTP_ADDRESS", "smtp.gmail.com"),
       port: ENV.fetch("SMTP_PORT", 587).to_i,
-      domain: ENV["SMTP_DOMAIN"],
+      domain: ENV.fetch("SMTP_DOMAIN", "gmail.com"),
       user_name: ENV["SMTP_USERNAME"],
-      password: ENV["SMTP_PASSWORD"],
+      password: ENV["SMTP_PASSWORD"].delete(" "),
       authentication: ENV.fetch("SMTP_AUTHENTICATION", "plain").to_sym,
       enable_starttls_auto: ENV.fetch("SMTP_ENABLE_STARTTLS_AUTO", "true") == "true"
     }.compact
