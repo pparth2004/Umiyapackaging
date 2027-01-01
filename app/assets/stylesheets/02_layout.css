@@ -73,6 +73,21 @@
   flex-shrink: 0;
 }
 
+.brand__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand__logo {
+  display: block;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 .brand__text {
   display: flex;
   flex-direction: column;

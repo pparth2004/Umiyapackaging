@@ -31,6 +31,7 @@ module ApplicationHelper
       "@type" => "Organization",
       "name" => SiteConfig::COMPANY_NAME,
       "url" => SiteConfig.site_url,
+      "logo" => "#{SiteConfig.site_url}/logo.png",
       "foundingDate" => SiteConfig::ESTABLISHED_YEAR.to_s,
       "email" => SiteConfig::PUBLIC_EMAIL,
       "telephone" => SiteConfig::PHONE_PRIMARY,

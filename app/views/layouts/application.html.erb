@@ -17,12 +17,12 @@
     <meta property="og:title" content="<%= page_title(content_for(:title)) %>">
     <meta property="og:description" content="<%= meta_description(content_for(:description)) %>">
     <meta property="og:url" content="<%= canonical_url %>">
-    <% if content_for?(:og_image) %>
-      <meta property="og:image" content="<%= content_for(:og_image) %>">
-    <% end %>
+    <% og_image_url = content_for?(:og_image) ? content_for(:og_image) : "#{SiteConfig.site_url}/logo.png" %>
+    <meta property="og:image" content="<%= og_image_url %>">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="<%= page_title(content_for(:title)) %>">
     <meta name="twitter:description" content="<%= meta_description(content_for(:description)) %>">
+    <meta name="twitter:image" content="<%= og_image_url %>">
 
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -33,8 +33,7 @@
 
     <%= yield :head %>
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="/icon.png">
 
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>

@@ -24,12 +24,7 @@
   <div class="container site-header__inner">
     <%= link_to root_path, class: "brand", aria: { label: "#{SiteConfig::COMPANY_NAME} — Home" } do %>
       <span class="brand__mark" aria-hidden="true">
-        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-          <rect width="36" height="36" rx="7" fill="#0B1F3A"/>
-          <path d="M18 6L28 11.8V24.2L18 30L8 24.2V11.8L18 6Z" stroke="#E86A17" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M18 6V18M18 18L28 11.8M18 18L8 11.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M18 18V30" stroke="#E86A17" stroke-width="1.8"/>
-        </svg>
+        <%= image_tag "logo-mark.png", alt: "", class: "brand__logo", width: 46, height: 46 %>
       </span>
       <span class="brand__text">
         <span class="brand__name">Shree Umiya</span>
