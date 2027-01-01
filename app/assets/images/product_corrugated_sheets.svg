@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Stacked flat 3-ply and 5-ply corrugated sheets">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <filter id="sh2" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0B1F3A" flood-opacity="0.14"/>
+    </filter>
+    <pattern id="flute" width="14" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 8 Q3.5 1 7 8 T14 8" fill="none" stroke="#6E4B2B" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg2)"/>
+  <ellipse cx="400" cy="485" rx="285" ry="26" fill="#0B1F3A" opacity="0.08"/>
+
+  <g filter="url(#sh2)">
+    <!-- Bottom kraft corrugated sheets stack -->
+    <g transform="translate(0,0)">
+      <polygon points="120,382 460,295 680,368 340,458" fill="#C79B6B"/>
+      <polygon points="120,382 340,458 340,474 120,398" fill="#8C6239"/>
+      <polygon points="340,458 680,368 680,384 340,474" fill="#A07549"/>
+      <polygon points="340,458 680,368 680,384 340,474" fill="url(#flute)" opacity="0.7"/>
+    </g>
+    <g transform="translate(0,-22)">
+      <polygon points="120,382 460,295 680,368 340,458" fill="#D1A678"/>
+      <polygon points="120,382 340,458 340,474 120,398" fill="#8C6239"/>
+      <polygon points="340,458 680,368 680,384 340,474" fill="#A07549"/>
+      <polygon points="340,458 680,368 680,384 340,474" fill="url(#flute)" opacity="0.75"/>
+    </g>
+    <g transform="translate(0,-44)">
+      <polygon points="120,382 460,295 680,368 340,458" fill="#C79B6B"/>
+      <polygon points="120,382 340,458 340,474 120,398" fill="#8C6239"/>
+      <polygon points="340,458 680,368 680,384 340,474" fill="#A07549"/>
+      <polygon points="340,458 680,368 680,384 340,474" fill="url(#flute)" opacity="0.75"/>
+    </g>
+    <g transform="translate(0,-66)">
+      <polygon points="120,382 460,295 680,368 340,458" fill="#D6AD81"/>
+      <polygon points="120,382 340,458 340,474 120,398" fill="#8C6239"/>
+      <polygon points="340,458 680,368 680,384 340,474" fill="#A07549"/>
+      <polygon points="340,458 680,368 680,384 340,474" fill="url(#flute)" opacity="0.8"/>
+    </g>
+    <g transform="translate(0,-88)">
+      <polygon points="120,382 460,295 680,368 340,458" fill="#CFA475"/>
+      <polygon points="120,382 340,458 340,474 120,398" fill="#8C6239"/>
+      <polygon points="340,458 680,368 680,384 340,474" fill="#A07549"/>
+      <polygon points="340,458 680,368 680,384 340,474" fill="url(#flute)" opacity="0.8"/>
+    </g>
+    <!-- Highlighted top sheet fanned slightly -->
+    <g transform="translate(10,-128) rotate(-2 400 300)">
+      <polygon points="120,382 460,295 680,368 340,458" fill="#DFBB93"/>
+      <polygon points="120,382 340,458 340,472 120,396" fill="#9A6F44"/>
+      <polygon points="340,458 680,368 680,382 340,472" fill="#B08458"/>
+      <polygon points="340,458 680,368 680,382 340,472" fill="url(#flute)" opacity="0.8"/>
+      <line x1="210" y1="358" x2="550" y2="412" stroke="#C69C6D" stroke-width="1" opacity="0.55"/>
+    </g>
+  </g>
+</svg>

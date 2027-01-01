@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Folding paperboard mono cartons">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <filter id="sh3" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#0B1F3A" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg3)"/>
+  <ellipse cx="400" cy="488" rx="250" ry="24" fill="#0B1F3A" opacity="0.08"/>
+
+  <g filter="url(#sh3)">
+    <!-- Left carton (white & navy) -->
+    <g transform="translate(-10,0)">
+      <polygon points="195,180 280,158 345,186 260,208" fill="#FFFFFF"/>
+      <polygon points="195,180 260,208 260,442 195,412" fill="#0B1F3A"/>
+      <polygon points="260,208 345,186 345,420 260,442" fill="#FFFFFF"/>
+      <polygon points="260,348 345,326 345,420 260,442" fill="#E86A17"/>
+      <polygon points="195,180 260,208 260,242 195,214" fill="#16325C"/>
+    </g>
+
+    <!-- Center tall carton (navy & orange band) -->
+    <g>
+      <polygon points="335,126 428,100 500,130 407,156" fill="#1D406F"/>
+      <!-- Tuck top flap hint -->
+      <polygon points="348,118 424,96 476,74 402,94" fill="#E86A17" opacity="0.9"/>
+      <polygon points="335,126 407,156 407,462 335,428" fill="#0B1F3A"/>
+      <polygon points="407,156 500,130 500,435 407,462" fill="#122D52"/>
+      <polygon points="407,230 500,204 500,260 407,286" fill="#FFFFFF"/>
+      <polygon points="335,200 407,230 407,286 335,256" fill="#E86A17"/>
+    </g>
+
+    <!-- Right slim carton (kraft & white) -->
+    <g transform="translate(8,22)">
+      <polygon points="512,188 588,166 645,192 569,214" fill="#E2C099"/>
+      <polygon points="512,188 569,214 569,432 512,404" fill="#C49666"/>
+      <polygon points="569,214 645,192 645,410 569,432" fill="#FFFFFF"/>
+      <polygon points="569,214 645,192 645,244 569,266" fill="#0B1F3A"/>
+      <polygon points="569,360 645,338 645,358 569,380" fill="#E86A17"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title><%= page_title(content_for(:title)) %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="<%= meta_description(content_for(:description)) %>">
+    <meta name="robots" content="index,follow">
+    <meta name="application-name" content="<%= SiteConfig::COMPANY_NAME %>">
+    <meta name="theme-color" content="#0B1F3A">
+
+    <link rel="canonical" href="<%= canonical_url %>">
+
+    <%# Open Graph / Social Sharing %>
+    <meta property="og:site_name" content="<%= SiteConfig::COMPANY_NAME %>">
+    <meta property="og:type" content="<%= content_for(:og_type).presence || "website" %>">
+    <meta property="og:title" content="<%= page_title(content_for(:title)) %>">
+    <meta property="og:description" content="<%= meta_description(content_for(:description)) %>">
+    <meta property="og:url" content="<%= canonical_url %>">
+    <% if content_for?(:og_image) %>
+      <meta property="og:image" content="<%= content_for(:og_image) %>">
+    <% end %>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<%= page_title(content_for(:title)) %>">
+    <meta name="twitter:description" content="<%= meta_description(content_for(:description)) %>">
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body data-controller="reveal">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <%= render "shared/header" %>
+
+    <main id="main-content" class="site-main">
+      <%= render "shared/flash" %>
+      <%= yield %>
+    </main>
+
+    <%= render "shared/footer" %>
+  </body>
+</html>

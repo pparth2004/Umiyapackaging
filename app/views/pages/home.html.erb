@@ -1,0 +1,253 @@
+<% content_for :title, "Industrial & Custom Packaging Manufacturer in Dholka, Gujarat" %>
+<% content_for :description, "Shree Umiya Packaging manufactures heavy-duty corrugated boxes, die cut boxes, duplex boxes, corrugated rolls, corrugated sheets, and mono cartons in GIDC, Dholka, Rampur, Gujarat since 2011." %>
+<% content_for :head do %>
+  <script type="application/ld+json"><%= raw organization_json_ld %></script>
+<% end %>
+
+<%# Hero Section %>
+<section class="hero">
+  <%= image_tag "hero_packaging.jpg", alt: "Automated corrugated packaging manufacturing facility", class: "hero__bg" %>
+  <div class="hero__overlay" aria-hidden="true"></div>
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <span class="eyebrow eyebrow--light">Industrial Packaging Manufacturer &bull; Est. <%= SiteConfig::ESTABLISHED_YEAR %></span>
+      <h1 class="hero__title">Engineered Packaging Built to Protect Every Shipment</h1>
+      <p class="hero__subtitle">
+        From heavy-duty 3-ply and 5-ply corrugated boxes to offset-printed duplex cartons and custom die-cut solutions, Shree Umiya Packaging delivers consistent strength, clean printing, and dependable supply from Dholka, Gujarat.
+      </p>
+      <div class="hero__actions">
+        <%= link_to "Request a Quote", inquiry_path, class: "btn btn--primary btn--lg" %>
+        <%= link_to "Explore Products", products_path, class: "btn btn--outline-light btn--lg" %>
+      </div>
+    </div>
+
+    <div class="hero__panel" aria-label="Manufacturing highlights">
+      <div class="hero__stat">
+        <span class="hero__stat-value">Est. <%= SiteConfig::ESTABLISHED_YEAR %></span>
+        <span class="hero__stat-label">Serving industrial &amp; commercial packaging buyers</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-value">6 Lines</span>
+        <span class="hero__stat-label">Corrugated, die cut, duplex, rolls, sheets &amp; mono cartons</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-value">In-House</span>
+        <span class="hero__stat-label">Cutting, printing, lamination, pasting &amp; finishing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%# Company Introduction %>
+<section class="section">
+  <div class="container split-grid">
+    <div class="split-grid__content" data-reveal-item>
+      <span class="eyebrow">About Shree Umiya Packaging</span>
+      <h2 class="section-title">Dependable Packaging Manufacturing Backed by Practical Engineering</h2>
+      <p class="lead">
+        Founded in <%= SiteConfig::ESTABLISHED_YEAR %> in GIDC, Dholka, Rampur, Gujarat, Shree Umiya Packaging is a manufacturer, supplier, and exporter of corrugated and paperboard packaging tailored to industrial and retail supply chains.
+      </p>
+      <p class="body-text">
+        We work closely with manufacturers, logistics operations, and consumer brands to match paper grade, fluting strength, dimensions, and print finishes to each product's exact transit and shelf requirements—ensuring every batch leaves our facility built for strength and consistency.
+      </p>
+      <ul class="check-list">
+        <li>Mill-sourced kraft paper and duplex board raw materials</li>
+        <li>Integrated in-house production from cutting to final stitching</li>
+        <li>Custom sizes, ply combinations, and multi-colour offset printing</li>
+      </ul>
+      <div class="mt-6">
+        <%= link_to about_path, class: "btn btn--secondary" do %>
+          Learn More About Us
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="split-grid__media" data-reveal-item>
+      <div class="media-frame">
+        <%= image_tag "infrastructure_plant.jpg", alt: "Shree Umiya Packaging in-house printing and corrugated converting plant floor", class: "media-frame__img", loading: "lazy" %>
+        <div class="media-frame__caption">
+          <strong>End-to-End Facility</strong>
+          <span>GIDC, Dholka, Rampur</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%# Product Categories %>
+<section class="section section--muted">
+  <div class="container">
+    <div class="section-header" data-reveal-item>
+      <span class="eyebrow">Our Product Portfolio</span>
+      <h2 class="section-title">Comprehensive Packaging Solutions</h2>
+      <p class="section-subtitle">
+        Six specialized product lines manufactured to order in custom dimensions, paper grades, and protective finishes.
+      </p>
+    </div>
+
+    <div class="products-grid">
+      <% @featured_products.each do |product| %>
+        <%= render "shared/product_card", product: product %>
+      <% end %>
+    </div>
+
+    <div class="section-footer" data-reveal-item>
+      <%= link_to "View Complete Product Catalog", products_path, class: "btn btn--secondary" %>
+    </div>
+  </div>
+</section>
+
+<%# Why Choose Us %>
+<section class="section">
+  <div class="container">
+    <div class="section-header" data-reveal-item>
+      <span class="eyebrow">Why Choose Us</span>
+      <h2 class="section-title">Built for Industrial Reliability</h2>
+      <p class="section-subtitle">
+        Every order is managed with disciplined sourcing, controlled converting, and practical packaging support.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card" data-reveal-item>
+        <div class="feature-card__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 class="feature-card__title">Structural Strength</h3>
+        <p class="feature-card__text">Designed for dependable load-bearing performance, compression resistance, and safe stacking during warehousing and transit.</p>
+      </div>
+
+      <div class="feature-card" data-reveal-item>
+        <div class="feature-card__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </div>
+        <h3 class="feature-card__title">In-House Workflow</h3>
+        <p class="feature-card__text">Cutting, multi-colour offset printing, lamination, pasting, die-punching, and stitching handled under one coordinated roof.</p>
+      </div>
+
+      <div class="feature-card" data-reveal-item>
+        <div class="feature-card__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3 class="feature-card__title">Consistent Quality</h3>
+        <p class="feature-card__text">Incoming kraft paper and finished production batches are checked for tear strength, moisture resistance, and print registration.</p>
+      </div>
+
+      <div class="feature-card" data-reveal-item>
+        <div class="feature-card__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <h3 class="feature-card__title">Tailored Specifications</h3>
+        <p class="feature-card__text">Boxes, sheets, rolls, and cartons customized to your exact dimensions, ply requirements, branding, and order volumes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%# Verified Business Statistics Band %>
+<section class="stats-band" aria-label="Company facts">
+  <div class="container stats-grid">
+    <div class="stat-item" data-reveal-item>
+      <span class="stat-item__value"><%= SiteConfig::ESTABLISHED_YEAR %></span>
+      <span class="stat-item__label">Year Established</span>
+    </div>
+    <div class="stat-item" data-reveal-item>
+      <span class="stat-item__value">6</span>
+      <span class="stat-item__label">Core Product Categories</span>
+    </div>
+    <div class="stat-item" data-reveal-item>
+      <span class="stat-item__value">4–6 Colour</span>
+      <span class="stat-item__label">Offset Printing &amp; UV Capability</span>
+    </div>
+    <div class="stat-item" data-reveal-item>
+      <span class="stat-item__value">Dholka</span>
+      <span class="stat-item__label">GIDC, Rampur, Gujarat</span>
+    </div>
+  </div>
+</section>
+
+<%# Manufacturing Capabilities %>
+<section class="section">
+  <div class="container">
+    <div class="section-header" data-reveal-item>
+      <span class="eyebrow">Manufacturing Capabilities</span>
+      <h2 class="section-title">Integrated Production from Sheet to Finished Carton</h2>
+      <p class="section-subtitle">
+        Coordinated departments and dedicated machinery ensure smooth execution from raw material sizing to final dispatch.
+      </p>
+    </div>
+
+    <div class="process-grid">
+      <div class="process-step" data-reveal-item>
+        <span class="process-step__num">01</span>
+        <h3 class="process-step__title">Paper Cutting</h3>
+        <p class="process-step__text">Accurate sheet sizing prepares mill-grade kraft paper and duplex boards with clean, square edges.</p>
+      </div>
+      <div class="process-step" data-reveal-item>
+        <span class="process-step__num">02</span>
+        <h3 class="process-step__title">Offset Printing &amp; UV</h3>
+        <p class="process-step__text">Multi-colour offset presses (4, 5, and 6-colour with inline UV) deliver sharp brand graphics and consistent tones.</p>
+      </div>
+      <div class="process-step" data-reveal-item>
+        <span class="process-step__num">03</span>
+        <h3 class="process-step__title">Lamination &amp; Pasting</h3>
+        <p class="process-step__text">Protective gloss or matte film lamination followed by precision sheet-to-board pasting for added rigidity.</p>
+      </div>
+      <div class="process-step" data-reveal-item>
+        <span class="process-step__num">04</span>
+        <h3 class="process-step__title">Die-Punching &amp; Stitching</h3>
+        <p class="process-step__text">Exact crease forming, die cutting, and heavy-duty pin-stitching complete boxes ready for high-load transport.</p>
+      </div>
+    </div>
+
+    <div class="section-footer" data-reveal-item>
+      <%= link_to "Explore Our Infrastructure", infrastructure_path, class: "btn btn--secondary" %>
+    </div>
+  </div>
+</section>
+
+<%# Quality Assurance Highlight %>
+<section class="section section--muted">
+  <div class="container split-grid split-grid--reverse">
+    <div class="split-grid__media" data-reveal-item>
+      <div class="media-frame">
+        <%= image_tag "quality_testing.svg", alt: "Diagram illustrating corrugated box compression testing and print colour inspection", class: "media-frame__img", loading: "lazy" %>
+      </div>
+    </div>
+
+    <div class="split-grid__content" data-reveal-item>
+      <span class="eyebrow">Quality Assurance</span>
+      <h2 class="section-title">Strict Checks at Every Production Stage</h2>
+      <p class="lead">
+        Quality starts with raw material inspection and continues through printing, pasting, forming, and final dispatch.
+      </p>
+      <p class="body-text">
+        Our quality team verifies incoming paper stock and evaluates production batches across practical performance parameters so every shipment aligns with your agreed specifications.
+      </p>
+      <div class="mini-grid">
+        <div class="mini-card">
+          <strong>Load-Bearing Strength</strong>
+          <span>Stacking and compression readiness for demanding transit</span>
+        </div>
+        <div class="mini-card">
+          <strong>Moisture Resistance</strong>
+          <span>Protected liners suited for storage and distribution</span>
+        </div>
+        <div class="mini-card">
+          <strong>Tear &amp; Edge Integrity</strong>
+          <span>Uniform flute bonding and clean joint reinforcement</span>
+        </div>
+        <div class="mini-card">
+          <strong>Print Accuracy</strong>
+          <span>Clean registration, sharp artwork, and colour consistency</span>
+        </div>
+      </div>
+      <div class="mt-6">
+        <%= link_to "Read Our Quality Policy", quality_path, class: "btn btn--secondary" %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%= render "shared/inquiry_cta" %>

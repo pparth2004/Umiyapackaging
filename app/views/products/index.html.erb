@@ -1,0 +1,29 @@
+<% content_for :title, "Products" %>
+<% content_for :description, "Explore Shree Umiya Packaging's product range: corrugated boxes, die cut boxes, duplex boxes, corrugated rolls, corrugated sheets, and mono cartons." %>
+
+<%= render "shared/page_banner",
+           eyebrow: "Product Catalog",
+           title: "Our Packaging Products",
+           subtitle: "Durable corrugated, structural, and printed paperboard packaging engineered to your dimensions and transit requirements." %>
+
+<section class="section">
+  <div class="container">
+    <div class="filter-bar" role="navigation" aria-label="Filter products by category">
+      <% @categories.each do |category| %>
+        <% active = (@selected_category == category) %>
+        <% target = category == "All" ? products_path : products_path(category: category) %>
+        <%= link_to category, target, class: active ? "filter-chip filter-chip--active" : "filter-chip" %>
+      <% end %>
+    </div>
+
+    <div class="products-grid">
+      <% @products.each do |product| %>
+        <%= render "shared/product_card", product: product %>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<%= render "shared/inquiry_cta",
+           heading: "Looking for a Custom Box Size or Specification?",
+           text: "Every product line can be manufactured to your custom dimensions, ply configuration, and printing artwork." %>

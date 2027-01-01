@@ -1,0 +1,14 @@
+New Packaging Inquiry — <%= SiteConfig::COMPANY_NAME %>
+=========================================================
+
+Full Name:             <%= @inquiry.name %>
+Company Name:          <%= @inquiry.company_name.presence || "Not provided" %>
+Mobile Number:         <%= @inquiry.mobile %>
+Email Address:         <%= @inquiry.email %>
+Product Interested In: <%= @inquiry.product %>
+Quantity Required:     <%= @inquiry.quantity.presence || "Not specified" %>
+Submitted At:          <%= @inquiry.created_at&.strftime("%d %b %Y, %I:%M %p %Z") %>
+
+Message:
+--------
+<%= @inquiry.message %>

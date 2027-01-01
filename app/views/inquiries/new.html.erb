@@ -1,0 +1,176 @@
+<% content_for :title, "Request a Quote / Inquiry" %>
+<% content_for :description, "Submit your packaging requirements to Shree Umiya Packaging for corrugated boxes, die cut boxes, duplex boxes, corrugated rolls, sheets, and mono cartons." %>
+
+<%= render "shared/page_banner",
+           eyebrow: "Business Inquiry",
+           title: "Request a Quote",
+           subtitle: "Share your packaging specifications and order quantity. Our team will review your inquiry and get back to you promptly." %>
+
+<section class="section">
+  <div class="container inquiry-layout">
+    <div class="inquiry-form-card" data-reveal-item>
+      <h2 class="inquiry-form-card__title">Inquiry Form</h2>
+      <p class="inquiry-form-card__subtitle">Fields marked with <span class="req" aria-hidden="true">*</span> are required.</p>
+
+      <% if @inquiry.errors.any? %>
+        <div class="form-errors" role="alert">
+          <h3 class="form-errors__title">Please fix <%= pluralize(@inquiry.errors.count, "error") %> before submitting:</h3>
+          <ul>
+            <% @inquiry.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <%= form_with model: @inquiry, url: inquiry_path, method: :post, local: true, class: "form" do |form| %>
+        <%# Honeypot spam protection — hidden visually and from assistive tech %>
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">Website (leave blank)</label>
+          <%= text_field_tag :website, nil, id: "website", tabindex: -1, autocomplete: "off" %>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <%= form.label :name, class: "form-label" do %>
+              Full Name <span class="req" aria-hidden="true">*</span>
+            <% end %>
+            <%= form.text_field :name,
+                                class: "form-control #{'is-invalid' if @inquiry.errors[:name].any?}",
+                                required: true,
+                                maxlength: 120,
+                                autocomplete: "name",
+                                placeholder: "e.g. Rajesh Patel" %>
+            <% if @inquiry.errors[:name].any? %>
+              <span class="field-error"><%= @inquiry.errors[:name].first %></span>
+            <% end %>
+          </div>
+
+          <div class="form-group">
+            <%= form.label :company_name, "Company Name", class: "form-label" %>
+            <%= form.text_field :company_name,
+                                class: "form-control #{'is-invalid' if @inquiry.errors[:company_name].any?}",
+                                maxlength: 150,
+                                autocomplete: "organization",
+                                placeholder: "e.g. Apex Engineering Pvt. Ltd." %>
+            <% if @inquiry.errors[:company_name].any? %>
+              <span class="field-error"><%= @inquiry.errors[:company_name].first %></span>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <%= form.label :mobile, class: "form-label" do %>
+              Mobile Number <span class="req" aria-hidden="true">*</span>
+            <% end %>
+            <%= form.telephone_field :mobile,
+                                     class: "form-control #{'is-invalid' if @inquiry.errors[:mobile].any?}",
+                                     required: true,
+                                     maxlength: 30,
+                                     autocomplete: "tel",
+                                     placeholder: "+91 98765 43210" %>
+            <% if @inquiry.errors[:mobile].any? %>
+              <span class="field-error"><%= @inquiry.errors[:mobile].first %></span>
+            <% end %>
+          </div>
+
+          <div class="form-group">
+            <%= form.label :email, class: "form-label" do %>
+              Email Address <span class="req" aria-hidden="true">*</span>
+            <% end %>
+            <%= form.email_field :email,
+                                 class: "form-control #{'is-invalid' if @inquiry.errors[:email].any?}",
+                                 required: true,
+                                 maxlength: 150,
+                                 autocomplete: "email",
+                                 placeholder: "name@company.com" %>
+            <% if @inquiry.errors[:email].any? %>
+              <span class="field-error"><%= @inquiry.errors[:email].first %></span>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <%= form.label :product, class: "form-label" do %>
+              Product Interested In <span class="req" aria-hidden="true">*</span>
+            <% end %>
+            <%= form.select :product,
+                            options_for_select(@product_options, @inquiry.product),
+                            { prompt: "Select a product..." },
+                            { class: "form-control #{'is-invalid' if @inquiry.errors[:product].any?}", required: true } %>
+            <% if @inquiry.errors[:product].any? %>
+              <span class="field-error"><%= @inquiry.errors[:product].first %></span>
+            <% end %>
+          </div>
+
+          <div class="form-group">
+            <%= form.label :quantity, "Quantity Required", class: "form-label" %>
+            <%= form.text_field :quantity,
+                                class: "form-control #{'is-invalid' if @inquiry.errors[:quantity].any?}",
+                                maxlength: 100,
+                                placeholder: "e.g. 5,000 boxes / month" %>
+            <% if @inquiry.errors[:quantity].any? %>
+              <span class="field-error"><%= @inquiry.errors[:quantity].first %></span>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :message, class: "form-label" do %>
+            Message / Specifications <span class="req" aria-hidden="true">*</span>
+          <% end %>
+          <%= form.text_area :message,
+                             rows: 5,
+                             required: true,
+                             minlength: 10,
+                             maxlength: 3000,
+                             class: "form-control #{'is-invalid' if @inquiry.errors[:message].any?}",
+                             placeholder: "Include box dimensions (L x W x H), ply preference, printing colours, lamination, or delivery location..." %>
+          <% if @inquiry.errors[:message].any? %>
+            <span class="field-error"><%= @inquiry.errors[:message].first %></span>
+          <% end %>
+        </div>
+
+        <div class="form-actions">
+          <%= form.submit "Submit Inquiry", class: "btn btn--primary btn--lg" %>
+          <span class="form-note">We respect your privacy and use your details only to respond to your inquiry.</span>
+        </div>
+      <% end %>
+    </div>
+
+    <aside class="inquiry-sidebar" data-reveal-item>
+      <div class="sidebar-card sidebar-card--dark">
+        <h3>Direct Contact</h3>
+        <p class="sidebar-card__intro">Prefer speaking with our team directly? Call or email us during business hours.</p>
+        <div class="sidebar-contact">
+          <div>
+            <span class="sidebar-contact__label">Phone</span>
+            <a href="<%= SiteConfig::PHONE_PRIMARY_HREF %>"><%= SiteConfig::PHONE_PRIMARY %></a><br>
+            <a href="<%= SiteConfig::PHONE_SECONDARY_HREF %>"><%= SiteConfig::PHONE_SECONDARY %></a>
+          </div>
+          <div>
+            <span class="sidebar-contact__label">Email</span>
+            <a href="mailto:<%= SiteConfig::PUBLIC_EMAIL %>"><%= SiteConfig::PUBLIC_EMAIL %></a>
+          </div>
+          <div>
+            <span class="sidebar-contact__label">Plant Address</span>
+            <span><%= SiteConfig::FULL_ADDRESS %></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>Helpful Details to Include</h3>
+        <ul class="check-list check-list--compact">
+          <li>Approximate box or sheet dimensions (L × W × H)</li>
+          <li>Ply requirement (e.g., 3-ply, 5-ply) or board type</li>
+          <li>Product weight and stacking needs</li>
+          <li>Printing colours and gloss/matte lamination preference</li>
+          <li>Estimated order quantity and delivery city</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>

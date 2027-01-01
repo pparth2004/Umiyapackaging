@@ -1,0 +1,87 @@
+<% content_for :title, "Infrastructure & Manufacturing Facility" %>
+<% content_for :description, "Explore Shree Umiya Packaging's in-house manufacturing setup in GIDC, Dholka, Rampur, Gujarat — paper cutting, multi-colour offset printing with UV, lamination, pasting, die-punching, and pin-stitching." %>
+
+<%= render "shared/page_banner",
+           eyebrow: "Plant & Machinery",
+           title: "Infrastructure",
+           subtitle: "An integrated in-house manufacturing setup designed for precision, finish consistency, and dependable turnaround." %>
+
+<section class="section">
+  <div class="container split-grid">
+    <div class="split-grid__content" data-reveal-item>
+      <span class="eyebrow">Facility Overview</span>
+      <h2 class="section-title">Complete Production Workflow Under One Roof</h2>
+      <p class="lead">
+        Keeping core converting operations in-house allows tighter control over dimensional tolerances, print quality, and dispatch schedules.
+      </p>
+      <p class="body-text">
+        From raw kraft paper sizing through multi-colour offset printing, protective film lamination, sheet-to-board pasting, die-punching, and structural stitching, every stage operates as a coordinated workflow in our GIDC, Dholka, Rampur plant.
+      </p>
+      <ul class="check-list">
+        <li>Organized floor layout supporting clean material flow</li>
+        <li>Seamless coordination between print finishing and corrugated converting</li>
+        <li>Dedicated zones for raw material storage, quality inspection, and finished goods staging</li>
+      </ul>
+    </div>
+
+    <div class="split-grid__media" data-reveal-item>
+      <div class="media-frame">
+        <%= image_tag "infrastructure_plant.jpg", alt: "Offset printing, lamination, and die-punching machines inside Shree Umiya Packaging plant", class: "media-frame__img", loading: "lazy" %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--muted">
+  <div class="container">
+    <div class="section-header" data-reveal-item>
+      <span class="eyebrow">Key Equipment</span>
+      <h2 class="section-title">Core Machinery &amp; Converting Stages</h2>
+      <p class="section-subtitle">
+        Specialized units supporting both heavy-duty industrial cartons and high-finish retail packaging.
+      </p>
+    </div>
+
+    <div class="features-grid features-grid--3">
+      <div class="machine-card" data-reveal-item>
+        <span class="machine-card__num">01</span>
+        <h3 class="machine-card__title">Paper Cutting Machines</h3>
+        <p class="machine-card__text">Delivers accurate sheet dimensions and clean square trims for kraft paper and duplex boards prior to printing or corrugation.</p>
+      </div>
+
+      <div class="machine-card" data-reveal-item>
+        <span class="machine-card__num">02</span>
+        <h3 class="machine-card__title">Multi-Colour Offset Printing</h3>
+        <p class="machine-card__text">Supports 4, 5, and 6-colour offset printing alongside inline UV capabilities for crisp branding and uniform colour coverage.</p>
+      </div>
+
+      <div class="machine-card" data-reveal-item>
+        <span class="machine-card__num">03</span>
+        <h3 class="machine-card__title">Film Lamination Units</h3>
+        <p class="machine-card__text">Applies glossy or matte protective film layers to enhance surface durability, moisture resistance, and visual appeal.</p>
+      </div>
+
+      <div class="machine-card" data-reveal-item>
+        <span class="machine-card__num">04</span>
+        <h3 class="machine-card__title">Sheet-to-Board Pasting</h3>
+        <p class="machine-card__text">Bonds printed duplex sheets accurately onto corrugated backing boards for strong, retail-ready rigid packaging.</p>
+      </div>
+
+      <div class="machine-card" data-reveal-item>
+        <span class="machine-card__num">05</span>
+        <h3 class="machine-card__title">Die-Punching Machines</h3>
+        <p class="machine-card__text">Creates exact contours, slots, locking flaps, and clean folding creases for custom die cut boxes and mono cartons.</p>
+      </div>
+
+      <div class="machine-card" data-reveal-item>
+        <span class="machine-card__num">06</span>
+        <h3 class="machine-card__title">Pin-Stitching &amp; Joining</h3>
+        <p class="machine-card__text">Reinforces heavy-duty box seams for structural integrity under stacking loads and demanding industrial handling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%= render "shared/inquiry_cta",
+           heading: "Need Custom Production Specifications?",
+           text: "Share your box size, board type, printing colours, and lamination preference—our team will confirm feasibility and lead time." %>

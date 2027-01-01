@@ -1,0 +1,81 @@
+<% content_for :title, @product.name %>
+<% content_for :description, @product.short_description %>
+<% content_for :og_type, "product" %>
+
+<%= render "shared/page_banner",
+           eyebrow: @product.category,
+           title: @product.name,
+           subtitle: @product.short_description,
+           parent_label: "Products",
+           parent_path: products_path %>
+
+<section class="section">
+  <div class="container product-detail">
+    <div class="product-detail__media" data-reveal-item>
+      <div class="media-frame media-frame--square">
+        <%= image_tag @product.image, alt: @product.image_alt, class: "media-frame__img" %>
+      </div>
+    </div>
+
+    <div class="product-detail__content" data-reveal-item>
+      <span class="eyebrow"><%= @product.category %></span>
+      <h2 class="section-title"><%= @product.name %></h2>
+      <p class="body-text body-text--lg"><%= @product.description %></p>
+
+      <div class="product-detail__cta">
+        <%= link_to "Send Inquiry for #{@product.name}", inquiry_path(product: @product.name), class: "btn btn--primary btn--lg" %>
+        <%= link_to "All Products", products_path, class: "btn btn--secondary btn--lg" %>
+      </div>
+
+      <div class="spec-card mt-8">
+        <h3 class="spec-card__title">Indicative Specifications</h3>
+        <dl class="spec-list">
+          <% @product.specifications.each do |label, value| %>
+            <div class="spec-list__row">
+              <dt><%= label %></dt>
+              <dd><%= value %></dd>
+            </div>
+          <% end %>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--muted">
+  <div class="container two-col-cards">
+    <div class="info-panel" data-reveal-item>
+      <h2 class="info-panel__title">Key Features</h2>
+      <ul class="check-list">
+        <% @product.features.each do |feature| %>
+          <li><%= feature %></li>
+        <% end %>
+      </ul>
+    </div>
+
+    <div class="info-panel" data-reveal-item>
+      <h2 class="info-panel__title">Common Applications</h2>
+      <ul class="check-list">
+        <% @product.applications.each do |application| %>
+          <li><%= application %></li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header" data-reveal-item>
+      <span class="eyebrow">Explore More</span>
+      <h2 class="section-title">Related Packaging Solutions</h2>
+    </div>
+    <div class="products-grid">
+      <% @related_products.each do |product| %>
+        <%= render "shared/product_card", product: product %>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<%= render "shared/inquiry_cta" %>

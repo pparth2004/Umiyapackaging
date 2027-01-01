@@ -1,0 +1,89 @@
+<% content_for :title, "Quality Assurance & Policy" %>
+<% content_for :description, "Discover how Shree Umiya Packaging maintains consistent box strength, moisture resistance, tear strength, and print accuracy across every production batch." %>
+
+<%= render "shared/page_banner",
+           eyebrow: "Quality Policy",
+           title: "Quality Assurance",
+           subtitle: "Consistent raw materials, disciplined in-process checks, and practical testing standards for reliable industrial packaging." %>
+
+<section class="section">
+  <div class="container split-grid split-grid--reverse">
+    <div class="split-grid__media" data-reveal-item>
+      <div class="media-frame">
+        <%= image_tag "quality_testing.svg", alt: "Diagram illustrating corrugated box compression testing and print colour inspection", class: "media-frame__img", loading: "lazy" %>
+      </div>
+    </div>
+
+    <div class="split-grid__content" data-reveal-item>
+      <span class="eyebrow">Our Commitment</span>
+      <h2 class="section-title">Precision Quality From Raw Material to Final Dispatch</h2>
+      <p class="lead">
+        Our quality policy centers on manufacturing packaging that strictly aligns with customer specifications, structural requirements, and dependable service standards.
+      </p>
+      <p class="body-text">
+        Craft paper and mill-made duplex boards are sourced from trusted paper mills and inspected upon arrival before entering production. Throughout printing, pasting, die-cutting, and stitching, batches are reviewed to ensure strength, dimensional accuracy, and clean finishing.
+      </p>
+      <ul class="check-list">
+        <li>Incoming raw material verification prior to converting</li>
+        <li>In-process checks on print registration and crease alignment</li>
+        <li>Final batch review before warehousing and customer dispatch</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--muted">
+  <div class="container">
+    <div class="section-header" data-reveal-item>
+      <span class="eyebrow">Inspection Parameters</span>
+      <h2 class="section-title">What We Check on Every Production Run</h2>
+      <p class="section-subtitle">
+        Practical verification focused on real-world transit safety, stacking durability, and presentation consistency.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card" data-reveal-item>
+        <div class="feature-card__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M5 10l7-7 7 7"/><path d="M5 18h14"/></svg>
+        </div>
+        <h3 class="feature-card__title">Load-Bearing Capacity</h3>
+        <p class="feature-card__text">Confirming board construction and ply suitability so boxes perform safely during warehouse stacking and transport.</p>
+      </div>
+
+      <div class="feature-card" data-reveal-item>
+        <div class="feature-card__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+        </div>
+        <h3 class="feature-card__title">Moisture Resistance</h3>
+        <p class="feature-card__text">Verifying liner quality and optional lamination finishes to help protect contents against humidity and surface wear.</p>
+      </div>
+
+      <div class="feature-card" data-reveal-item>
+        <div class="feature-card__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16"/><path d="M8 6l-4 6 4 6"/><path d="M16 6l4 6-4 6"/></svg>
+        </div>
+        <h3 class="feature-card__title">Tear &amp; Joint Strength</h3>
+        <p class="feature-card__text">Reviewing corrugated flute bonding, crease integrity, and pin-stitched or pasted seams against splitting under load.</p>
+      </div>
+
+      <div class="feature-card" data-reveal-item>
+        <div class="feature-card__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        </div>
+        <h3 class="feature-card__title">Print Accuracy</h3>
+        <p class="feature-card__text">Ensuring sharp artwork alignment, consistent colour reproduction, and clean lamination finishes across batches.</p>
+      </div>
+    </div>
+
+    <div class="notice-box mt-8" data-reveal-item>
+      <p>
+        <strong>Quality documentation note:</strong> Specific material specifications, GSM breakdowns, and applicable compliance certificates can be shared on request during inquiry evaluation. (Third-party certifications are intentionally not listed here until verified.)
+      </p>
+    </div>
+  </div>
+</section>
+
+<%= render "shared/inquiry_cta",
+           heading: "Have Specific Strength or Print Requirements?",
+           text: "Tell us about your product weight, transit conditions, and print expectations so we can recommend the right packaging build." %>

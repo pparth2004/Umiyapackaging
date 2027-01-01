@@ -1,0 +1,20 @@
+<article class="product-card" data-reveal-item>
+  <%= link_to product_path(product.slug), class: "product-card__media" do %>
+    <%= image_tag product.image, alt: product.image_alt, class: "product-card__img", loading: "lazy" %>
+    <span class="product-card__badge"><%= product.category %></span>
+  <% end %>
+
+  <div class="product-card__body">
+    <h3 class="product-card__title">
+      <%= link_to product.name, product_path(product.slug) %>
+    </h3>
+    <p class="product-card__desc"><%= product.short_description %></p>
+    <div class="product-card__actions">
+      <%= link_to product_path(product.slug), class: "link-arrow" do %>
+        View Details
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      <% end %>
+      <%= link_to "Inquire", inquiry_path(product: product.name), class: "product-card__inquire" %>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,75 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-col--brand">
+        <%= link_to root_path, class: "brand brand--light" do %>
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+              <rect width="36" height="36" rx="7" fill="#16325C"/>
+              <path d="M18 6L28 11.8V24.2L18 30L8 24.2V11.8L18 6Z" stroke="#E86A17" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M18 6V18M18 18L28 11.8M18 18L8 11.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M18 18V30" stroke="#E86A17" stroke-width="1.8"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">Shree Umiya</span>
+            <span class="brand__sub">Packaging</span>
+          </span>
+        <% end %>
+        <p class="footer-about">
+          Established in <%= SiteConfig::ESTABLISHED_YEAR %> in Dholka, Gujarat, Shree Umiya Packaging manufactures corrugated boxes, die cut cartons, duplex boxes, corrugated rolls, sheets, and mono cartons for industrial and commercial needs.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Company</h3>
+        <ul class="footer-links">
+          <li><%= link_to "Home", root_path %></li>
+          <li><%= link_to "About Us", about_path %></li>
+          <li><%= link_to "Infrastructure", infrastructure_path %></li>
+          <li><%= link_to "Quality Assurance", quality_path %></li>
+          <li><%= link_to "Contact Us", contact_path %></li>
+          <li><%= link_to "Request Inquiry", inquiry_path %></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Products</h3>
+        <ul class="footer-links">
+          <% Product.all.each do |product| %>
+            <li><%= link_to product.name, product_path(product.slug) %></li>
+          <% end %>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Contact Details</h3>
+        <address class="footer-contact">
+          <p class="footer-contact__item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span><%= SiteConfig::ADDRESS_LINE_1 %>, <%= SiteConfig::ADDRESS_LINE_2 %>, <%= SiteConfig::CITY_STATE_PIN %></span>
+          </p>
+          <p class="footer-contact__item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>
+              <a href="<%= SiteConfig::PHONE_PRIMARY_HREF %>"><%= SiteConfig::PHONE_PRIMARY %></a><br>
+              <a href="<%= SiteConfig::PHONE_SECONDARY_HREF %>"><%= SiteConfig::PHONE_SECONDARY %></a>
+            </span>
+          </p>
+          <p class="footer-contact__item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <a href="mailto:<%= SiteConfig::PUBLIC_EMAIL %>"><%= SiteConfig::PUBLIC_EMAIL %></a>
+          </p>
+        </address>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; <%= Time.current.year %> <%= SiteConfig::COMPANY_NAME %>. All rights reserved.</p>
+      <div class="footer-bottom__links">
+        <%= link_to "Sitemap", sitemap_path %>
+        <%= link_to "Request a Quote", inquiry_path %>
+      </div>
+    </div>
+  </div>
+</footer>

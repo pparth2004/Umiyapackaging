@@ -1,0 +1,49 @@
+:root {
+  /* Palette: Corporate Navy, Crisp White, Industrial Orange */
+  --color-navy-950: #061224;
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #122d52;
+  --color-navy-700: #1d406f;
+
+  --color-accent: #e86a17;
+  --color-accent-hover: #cf5a0e;
+  --color-accent-soft: #fff2e8;
+
+  --color-white: #ffffff;
+  --color-surface: #f4f7fa;
+  --color-surface-alt: #eaf0f6;
+  --color-border: #d9e2ec;
+  --color-border-strong: #bcccdc;
+
+  --color-text: #102a43;
+  --color-text-body: #334e68;
+  --color-text-muted: #627d98;
+  --color-text-on-dark: #e2e8f0;
+
+  --color-success-bg: #ecfdf5;
+  --color-success-border: #10b981;
+  --color-success-text: #065f46;
+
+  --color-error-bg: #fef2f2;
+  --color-error-border: #ef4444;
+  --color-error-text: #991b1b;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Layout & Spacing */
+  --container-max: 1220px;
+  --section-py: clamp(4rem, 7vw, 6rem);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(11, 31, 58, 0.06);
+  --shadow-md: 0 10px 28px rgba(11, 31, 58, 0.08);
+  --shadow-lg: 0 18px 42px rgba(11, 31, 58, 0.14);
+
+  /* Transitions */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

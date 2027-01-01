@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Packaging quality inspection and compression testing">
+  <defs>
+    <linearGradient id="bgQ" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1F3A"/>
+      <stop offset="100%" stop-color="#16325C"/>
+    </linearGradient>
+    <pattern id="gridQ" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgQ)"/>
+  <rect width="800" height="600" fill="url(#gridQ)"/>
+
+  <!-- Testing frame -->
+  <rect x="190" y="95" width="420" height="390" rx="14" fill="none" stroke="#334E68" stroke-width="12"/>
+  <rect x="230" y="135" width="340" height="22" rx="4" fill="#E86A17"/>
+  <!-- Hydraulic press piston -->
+  <rect x="382" y="95" width="36" height="48" fill="#9FB3C8"/>
+
+  <!-- Downward force arrows -->
+  <g stroke="#FFB07C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="300" y1="176" x2="300" y2="218"/><polyline points="288,206 300,218 312,206"/>
+    <line x1="400" y1="176" x2="400" y2="218"/><polyline points="388,206 400,218 412,206"/>
+    <line x1="500" y1="176" x2="500" y2="218"/><polyline points="488,206 500,218 512,206"/>
+  </g>
+
+  <!-- Tested corrugated box -->
+  <polygon points="270,275 400,235 530,275 400,318" fill="#DFBB93"/>
+  <polygon points="270,275 400,318 400,452 270,410" fill="#B58352"/>
+  <polygon points="400,318 530,275 530,410 400,452" fill="#CFA475"/>
+  <line x1="400" y1="235" x2="400" y2="318" stroke="#8C6239" stroke-width="2" opacity="0.45"/>
+
+  <!-- Base plate -->
+  <rect x="210" y="452" width="380" height="26" rx="4" fill="#627D98"/>
+
+  <!-- Verification badge circles -->
+  <g transform="translate(590,175)">
+    <circle r="40" fill="#10B981" stroke="#FFFFFF" stroke-width="4"/>
+    <polyline points="-16,2 -4,14 18,-10" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Print colour swatch strip -->
+  <g transform="translate(95,380)">
+    <rect width="70" height="110" rx="8" fill="#FFFFFF" opacity="0.95"/>
+    <rect x="12" y="12" width="46" height="16" rx="3" fill="#0B1F3A"/>
+    <rect x="12" y="36" width="46" height="16" rx="3" fill="#1D406F"/>
+    <rect x="12" y="60" width="46" height="16" rx="3" fill="#E86A17"/>
+    <rect x="12" y="84" width="46" height="16" rx="3" fill="#C79B6B"/>
+  </g>
+</svg>

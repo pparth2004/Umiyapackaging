@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Offset-printed duplex paperboard retail boxes">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0B1F3A" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="482" rx="255" ry="26" fill="#0B1F3A" opacity="0.08"/>
+
+  <g filter="url(#sh)">
+    <!-- Back tall navy box -->
+    <polygon points="310,120 450,82 540,125 400,166" fill="#1D406F"/>
+    <polygon points="310,120 400,166 400,445 310,395" fill="#0B1F3A"/>
+    <polygon points="400,166 540,125 540,400 400,445" fill="#122D52"/>
+    <polygon points="310,285 400,331 400,362 310,316" fill="#E86A17"/>
+    <polygon points="400,331 540,290 540,321 400,362" fill="#CF5A0E"/>
+
+    <!-- Front left white/orange duplex box -->
+    <polygon points="185,250 295,218 380,258 270,292" fill="#FFFFFF"/>
+    <polygon points="185,250 270,292 270,455 185,412" fill="#E9EEF5"/>
+    <polygon points="270,292 380,258 380,420 270,455" fill="#FFFFFF"/>
+    <polygon points="270,292 380,258 380,318 270,352" fill="#E86A17"/>
+    <polygon points="185,250 270,292 270,352 185,310" fill="#0B1F3A"/>
+
+    <!-- Front right compact navy/white box -->
+    <polygon points="435,305 555,270 635,308 515,345" fill="#FFFFFF"/>
+    <polygon points="435,305 515,345 515,465 435,425" fill="#0B1F3A"/>
+    <polygon points="515,345 635,308 635,428 515,465" fill="#16325C"/>
+    <polygon points="515,392 635,355 635,378 515,415" fill="#E86A17"/>
+    <line x1="435" y1="305" x2="515" y2="345" stroke="#E2E8F0" stroke-width="1.5"/>
+  </g>
+</svg>

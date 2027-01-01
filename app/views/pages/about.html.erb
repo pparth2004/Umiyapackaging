@@ -1,0 +1,91 @@
+<% content_for :title, "About Us" %>
+<% content_for :description, "Learn about Shree Umiya Packaging, an established packaging manufacturer, supplier, and exporter in GIDC, Dholka, Rampur, Gujarat since 2011." %>
+
+<%= render "shared/page_banner",
+           eyebrow: "Company Profile",
+           title: "About Shree Umiya Packaging",
+           subtitle: "Manufacturing dependable corrugated and paperboard packaging solutions from Dholka, Gujarat since #{SiteConfig::ESTABLISHED_YEAR}." %>
+
+<section class="section">
+  <div class="container split-grid">
+    <div class="split-grid__content" data-reveal-item>
+      <span class="eyebrow">Our Story</span>
+      <h2 class="section-title">Built Around Strength, Consistency, and Long-Term Partnerships</h2>
+      <p class="lead">
+        Established in <%= SiteConfig::ESTABLISHED_YEAR %>, Shree Umiya Packaging operates from GIDC, Dholka, Rampur, Gujarat, serving businesses across industrial, commercial, and retail sectors.
+      </p>
+      <p class="body-text">
+        We specialize in manufacturing heavy-duty corrugated boxes, custom die cut cartons, duplex boxes, corrugated rolls, corrugated sheets, and mono cartons. Guided by experienced industry leadership, our team combines mill-sourced materials with coordinated in-house machinery to deliver packaging built for real-world logistics and clean shelf presentation.
+      </p>
+      <p class="body-text">
+        Whether you require bulk outer shipping cartons or precision offset-printed retail packaging, we focus on three essentials: matching product specifications accurately, maintaining batch-to-batch quality, and delivering on dependable timelines.
+      </p>
+    </div>
+
+    <div class="split-grid__media" data-reveal-item>
+      <div class="media-frame">
+        <%= image_tag "infrastructure_plant.jpg", alt: "Shree Umiya Packaging manufacturing floor in Dholka, Gujarat", class: "media-frame__img", loading: "lazy" %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--muted">
+  <div class="container">
+    <div class="section-header" data-reveal-item>
+      <span class="eyebrow">Our Focus</span>
+      <h2 class="section-title">Principles That Guide Every Order</h2>
+    </div>
+
+    <div class="features-grid features-grid--3">
+      <div class="feature-card" data-reveal-item>
+        <div class="feature-card__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3 class="feature-card__title">Timely Execution</h3>
+        <p class="feature-card__text">Structured production scheduling keeps your packing lines supplied without unnecessary delays.</p>
+      </div>
+
+      <div class="feature-card" data-reveal-item>
+        <div class="feature-card__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 class="feature-card__title">Material Discipline</h3>
+        <p class="feature-card__text">Sourcing craft paper and duplex board from trusted mills creates consistent strength across shipments.</p>
+      </div>
+
+      <div class="feature-card" data-reveal-item>
+        <div class="feature-card__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 class="feature-card__title">Responsive Support</h3>
+        <p class="feature-card__text">Direct communication on dimensions, ply selection, print finishes, and repeat order requirements.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header" data-reveal-item>
+      <span class="eyebrow">Operations Structure</span>
+      <h2 class="section-title">Organized Functional Departments</h2>
+      <p class="section-subtitle">
+        Our facility coordinates specialized teams across every stage from raw material sourcing to customer dispatch.
+      </p>
+    </div>
+
+    <div class="pill-grid" data-reveal-item>
+      <div class="dept-card"><strong>Procurement</strong><span>Mill-grade kraft &amp; duplex board sourcing</span></div>
+      <div class="dept-card"><strong>Manufacturing</strong><span>Cutting, printing, lamination, pasting &amp; finishing</span></div>
+      <div class="dept-card"><strong>Quality Testing</strong><span>Incoming stock &amp; batch inspection checks</span></div>
+      <div class="dept-card"><strong>Research &amp; Development</strong><span>Custom structures &amp; protective fit improvements</span></div>
+      <div class="dept-card"><strong>Warehousing &amp; Packaging</strong><span>Safe staging &amp; dispatch preparation</span></div>
+      <div class="dept-card"><strong>Sales &amp; Customer Service</strong><span>Quotation, sizing support &amp; order coordination</span></div>
+    </div>
+  </div>
+</section>
+
+<%= render "shared/inquiry_cta",
+           heading: "Partner With Shree Umiya Packaging",
+           text: "Looking for a dependable packaging supplier in Gujarat or across India? Share your requirements and our team will be glad to assist." %>

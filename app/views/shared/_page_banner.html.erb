@@ -1,0 +1,20 @@
+<section class="page-banner">
+  <div class="container page-banner__inner">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <%= link_to "Home", root_path %>
+      <% if local_assigns[:parent_label].present? && local_assigns[:parent_path].present? %>
+        <span aria-hidden="true">/</span>
+        <%= link_to parent_label, parent_path %>
+      <% end %>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page"><%= title %></span>
+    </nav>
+    <% if local_assigns[:eyebrow].present? %>
+      <span class="eyebrow eyebrow--light"><%= eyebrow %></span>
+    <% end %>
+    <h1 class="page-banner__title"><%= title %></h1>
+    <% if local_assigns[:subtitle].present? %>
+      <p class="page-banner__subtitle"><%= subtitle %></p>
+    <% end %>
+  </div>
+</section>

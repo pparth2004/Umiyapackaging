@@ -1,0 +1,18 @@
+Dear <%= @inquiry.name %>,
+
+Thank you for contacting <%= SiteConfig::COMPANY_NAME %>. We have received your inquiry regarding <%= @inquiry.product %>.
+
+Summary of your inquiry:
+- Product: <%= @inquiry.product %>
+<% if @inquiry.quantity.present? %>- Quantity: <%= @inquiry.quantity %>
+<% end %>- Message: <%= @inquiry.message %>
+
+Our team will review your requirements and respond shortly.
+
+For urgent inquiries:
+Phone: <%= SiteConfig::PHONE_PRIMARY %> / <%= SiteConfig::PHONE_SECONDARY %>
+Email: <%= SiteConfig::PUBLIC_EMAIL %>
+Address: <%= SiteConfig::FULL_ADDRESS %>
+
+Warm regards,
+<%= SiteConfig::COMPANY_NAME %>

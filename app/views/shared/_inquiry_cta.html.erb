@@ -1,0 +1,15 @@
+<section class="cta-band">
+  <div class="container cta-band__inner">
+    <div class="cta-band__content">
+      <span class="eyebrow eyebrow--light">Ready to Discuss Your Packaging?</span>
+      <h2 class="cta-band__title"><%= local_assigns.fetch(:heading, "Get a Custom Packaging Quote for Your Business") %></h2>
+      <p class="cta-band__text">
+        <%= local_assigns.fetch(:text, "Share your box dimensions, ply requirements, print finish, and estimated order quantity. Our team will review your specifications and respond promptly.") %>
+      </p>
+    </div>
+    <div class="cta-band__actions">
+      <%= link_to "Send an Inquiry", inquiry_path, class: "btn btn--primary btn--lg" %>
+      <%= link_to "Contact Us", contact_path, class: "btn btn--outline-light btn--lg" %>
+    </div>
+  </div>
+</section>
