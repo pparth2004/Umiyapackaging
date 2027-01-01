@@ -2,7 +2,7 @@
 # Mail addresses and canonical site URL are configurable via ENV.
 module SiteConfig
   COMPANY_NAME = "Shree Umiya Packaging"
-  ESTABLISHED_YEAR = 2011
+  ESTABLISHED_YEAR = 2026
   TAGLINE = "Precision Industrial & Custom Packaging Solutions"
 
   ADDRESS_LINE_1 = "Plot no-505, GIDC"
