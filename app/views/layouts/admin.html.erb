@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title><%= content_for?(:title) ? safe_join([ content_for(:title), "Admin", SiteConfig::COMPANY_NAME ], " | ") : "Admin | #{SiteConfig::COMPANY_NAME}" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#0B1F3A">
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="admin-body">
+    <header class="admin-header">
+      <div class="container admin-header__inner">
+        <%= link_to admin_root_path, class: "brand brand--light" do %>
+          <span class="brand__mark" aria-hidden="true">
+            <%= image_tag "logo-mark.png", alt: "", class: "brand__logo", width: 40, height: 40 %>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">Shree Umiya</span>
+            <span class="brand__sub">Admin Panel</span>
+          </span>
+        <% end %>
+
+        <nav class="admin-nav" aria-label="Admin navigation">
+          <%= link_to "Inquiries", admin_inquiries_path, class: "admin-nav__link" %>
+          <%= link_to "View Website →", root_path, class: "btn btn--outline-light btn--sm", target: "_blank", rel: "noopener" %>
+        </nav>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <%= render "shared/flash" %>
+      <div class="container">
+        <%= yield %>
+      </div>
+    </main>
+  </body>
+</html>

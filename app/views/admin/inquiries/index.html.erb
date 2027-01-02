@@ -1,0 +1,100 @@
+<% content_for :title, "Inquiries" %>
+
+<div class="admin-page-head">
+  <div>
+    <h1 class="admin-title">Inquiries</h1>
+    <p class="admin-subtitle">View and manage customer quote requests submitted from the website.</p>
+  </div>
+</div>
+
+<div class="admin-stats">
+  <div class="admin-stat-card">
+    <span class="admin-stat-card__label">Total Inquiries</span>
+    <strong class="admin-stat-card__value"><%= @total_count %></strong>
+  </div>
+  <div class="admin-stat-card">
+    <span class="admin-stat-card__label">Today</span>
+    <strong class="admin-stat-card__value"><%= @today_count %></strong>
+  </div>
+  <div class="admin-stat-card">
+    <span class="admin-stat-card__label">Last 7 Days</span>
+    <strong class="admin-stat-card__value"><%= @week_count %></strong>
+  </div>
+</div>
+
+<div class="admin-card">
+  <div class="admin-toolbar">
+    <%= form_with url: admin_inquiries_path, method: :get, class: "admin-search", local: true do |f| %>
+      <%= f.search_field :q,
+                         value: @query,
+                         placeholder: "Search name, company, email, phone, or product...",
+                         class: "admin-search__input",
+                         aria: { label: "Search inquiries" } %>
+      <button type="submit" class="btn btn--primary btn--sm">Search</button>
+      <% if @query.present? %>
+        <%= link_to "Clear", admin_inquiries_path, class: "btn btn--outline btn--sm" %>
+      <% end %>
+    <% end %>
+    <span class="admin-count"><%= pluralize(@inquiries.size, "inquiry") %><%= @query.present? ? " matching \"#{@query}\"" : "" %></span>
+  </div>
+
+  <% if @inquiries.any? %>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Customer</th>
+            <th>Contact</th>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Message</th>
+            <th class="admin-table__actions-col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @inquiries.each do |inquiry| %>
+            <tr>
+              <td class="admin-table__date">
+                <span class="admin-date"><%= inquiry.created_at.in_time_zone("Asia/Kolkata").strftime("%d %b %Y") %></span>
+                <span class="admin-time"><%= inquiry.created_at.in_time_zone("Asia/Kolkata").strftime("%I:%M %p") %></span>
+              </td>
+              <td>
+                <strong class="admin-name"><%= link_to inquiry.name, admin_inquiry_path(inquiry) %></strong>
+                <% if inquiry.company_name.present? %>
+                  <span class="admin-sub"><%= inquiry.company_name %></span>
+                <% end %>
+              </td>
+              <td>
+                <div class="admin-contact">
+                  <a href="tel:<%= inquiry.mobile.gsub(/[^\d+]/, '') %>"><%= inquiry.mobile %></a>
+                  <a href="mailto:<%= inquiry.email %>" class="admin-sub"><%= inquiry.email %></a>
+                </div>
+              </td>
+              <td>
+                <span class="admin-badge"><%= inquiry.product %></span>
+              </td>
+              <td><%= inquiry.quantity.presence || "—" %></td>
+              <td class="admin-table__message"><%= truncate(inquiry.message, length: 90) %></td>
+              <td class="admin-table__actions">
+                <%= link_to "View", admin_inquiry_path(inquiry), class: "btn btn--outline btn--sm" %>
+                <%= button_to "Delete",
+                              admin_inquiry_path(inquiry),
+                              method: :delete,
+                              class: "btn admin-btn-danger btn--sm",
+                              form: { data: { turbo_confirm: "Delete inquiry from #{inquiry.name}?" } } %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="admin-empty">
+      <h2><%= @query.present? ? "No matching inquiries" : "No inquiries yet" %></h2>
+      <p>
+        <%= @query.present? ? "Try a different search term or clear the filter." : "New quote requests submitted via the inquiry form will appear here." %>
+      </p>
+    </div>
+  <% end %>
+</div>

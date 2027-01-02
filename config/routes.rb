@@ -17,6 +17,12 @@ Rails.application.routes.draw do
   get "inquiry" => "inquiries#new", as: :inquiry
   post "inquiry" => "inquiries#create"
 
+  # Admin panel routes (protected by HTTP Basic Auth)
+  namespace :admin do
+    root "inquiries#index"
+    resources :inquiries, only: %i[index show destroy]
+  end
+
   # SEO sitemap
   get "sitemap.xml" => "pages#sitemap", as: :sitemap, defaults: { format: :xml }
 end

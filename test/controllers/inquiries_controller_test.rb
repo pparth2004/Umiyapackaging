@@ -10,9 +10,9 @@ class InquiriesControllerTest < ActionDispatch::IntegrationTest
     assert_select "option[selected='selected'][value='Duplex Boxes']"
   end
 
-  test "creates inquiry, sends notification and acknowledgment emails" do
+  test "creates inquiry and sends only customer acknowledgment email" do
     assert_difference("Inquiry.count", 1) do
-      assert_emails 2 do
+      assert_emails 1 do
         post inquiry_url, params: {
           website: "",
           inquiry: {
@@ -28,6 +28,7 @@ class InquiriesControllerTest < ActionDispatch::IntegrationTest
       end
     end
 
+    assert_equal [ "kiran@desailogistics.example" ], ActionMailer::Base.deliveries.last.to
     assert_redirected_to inquiry_url
     follow_redirect!
     assert_select ".flash--success"

@@ -1,0 +1,58 @@
+<% content_for :title, "Inquiry ##{@inquiry.id}" %>
+
+<div class="admin-page-head">
+  <div>
+    <%= link_to "← Back to Inquiries", admin_inquiries_path, class: "admin-back-link" %>
+    <h1 class="admin-title"><%= @inquiry.name %></h1>
+    <p class="admin-subtitle">
+      Submitted <%= @inquiry.created_at.in_time_zone("Asia/Kolkata").strftime("%d %B %Y at %I:%M %p IST") %>
+      <% if @inquiry.company_name.present? %>
+        &bull; <%= @inquiry.company_name %>
+      <% end %>
+    </p>
+  </div>
+
+  <div class="admin-head-actions">
+    <a href="tel:<%= @inquiry.mobile.gsub(/[^\d+]/, '') %>" class="btn btn--primary btn--sm">Call Customer</a>
+    <a href="mailto:<%= @inquiry.email %>?subject=<%= ERB::Util.url_encode("Re: Your inquiry for #{@inquiry.product} — #{SiteConfig::COMPANY_NAME}") %>" class="btn btn--outline btn--sm">Reply by Email</a>
+    <%= button_to "Delete",
+                  admin_inquiry_path(@inquiry),
+                  method: :delete,
+                  class: "btn admin-btn-danger btn--sm",
+                  form: { data: { turbo_confirm: "Delete inquiry from #{@inquiry.name}?" } } %>
+  </div>
+</div>
+
+<div class="admin-card admin-detail">
+  <dl class="admin-detail__grid">
+    <div>
+      <dt>Full Name</dt>
+      <dd><%= @inquiry.name %></dd>
+    </div>
+    <div>
+      <dt>Company Name</dt>
+      <dd><%= @inquiry.company_name.presence || "Not provided" %></dd>
+    </div>
+    <div>
+      <dt>Mobile Number</dt>
+      <dd><a href="tel:<%= @inquiry.mobile.gsub(/[^\d+]/, '') %>"><%= @inquiry.mobile %></a></dd>
+    </div>
+    <div>
+      <dt>Email Address</dt>
+      <dd><a href="mailto:<%= @inquiry.email %>"><%= @inquiry.email %></a></dd>
+    </div>
+    <div>
+      <dt>Product Interested In</dt>
+      <dd><span class="admin-badge"><%= @inquiry.product %></span></dd>
+    </div>
+    <div>
+      <dt>Quantity Required</dt>
+      <dd><%= @inquiry.quantity.presence || "Not specified" %></dd>
+    </div>
+  </dl>
+
+  <div class="admin-detail__message">
+    <h2>Message</h2>
+    <div class="admin-detail__message-box"><%= simple_format(h(@inquiry.message)) %></div>
+  </div>
+</div>

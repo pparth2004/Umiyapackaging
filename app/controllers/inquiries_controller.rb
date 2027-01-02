@@ -44,7 +44,6 @@ class InquiriesController < ApplicationController
   end
 
   def deliver_inquiry_emails(inquiry)
-    InquiryMailer.business_notification(inquiry).deliver_now
     InquiryMailer.customer_acknowledgment(inquiry).deliver_now
   rescue StandardError => e
     raise if Rails.env.test?
