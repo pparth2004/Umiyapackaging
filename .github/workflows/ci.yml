@@ -5,6 +5,9 @@ on:
   push:
     branches: [ master ]
 
+env:
+  BUNDLE_WITHOUT: production
+
 jobs:
   scan_ruby:
     runs-on: ubuntu-latest
